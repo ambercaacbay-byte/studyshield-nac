@@ -4,7 +4,7 @@
 // Both index.html (Student Block Page) and admin.html (Admin Console) read this file.
 // =========================================================================
 window.STUDYSHIELD_CONFIG = {
-  SUPABASE_URL: "https://zlbeegizlfefwkdmorws.supabase.co/rest/v1/",
+  SUPABASE_URL: "https://zlbeegizlfefwkdmorws.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_5BrpzvBSVQSO6aA9tiJB5A_kt4H0NqE",
   ADMIN_PIN: "1234"
 };
