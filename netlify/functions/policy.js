@@ -1,8 +1,3 @@
-// Netlify Serverless Function: Secure bridge between StudyShield Admin Console and NextDNS API
-// Required Netlify Environment Variables:
-//   NEXTDNS_PROFILE_ID  (your 6-character NextDNS Profile ID)
-//   NEXTDNS_API_KEY     (generated under my.nextdns.io -> Account -> API)
-
 export async function handler(event) {
   const headers = {
     "Access-Control-Allow-Origin": "*",
@@ -65,7 +60,6 @@ export async function handler(event) {
             headers: { "X-Api-Key": API_KEY },
           }
         );
-
         const res = await fetch(
           `https://api.nextdns.io/profiles/${PROFILE_ID}/allowlist`,
           {
@@ -86,7 +80,6 @@ export async function handler(event) {
             headers: { "X-Api-Key": API_KEY },
           }
         );
-
         const res = await fetch(
           `https://api.nextdns.io/profiles/${PROFILE_ID}/denylist`,
           {
