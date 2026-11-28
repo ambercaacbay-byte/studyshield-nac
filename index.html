@@ -27,13 +27,7 @@
       --mono: "SF Mono", "Menlo", "Consolas", "Courier New", monospace;
       --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: var(--sans);
       background-color: var(--bg);
@@ -42,29 +36,17 @@
       line-height: 1.5;
       padding: 40px 16px 32px;
     }
-
-    .wrapper {
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
+    .wrapper { max-width: 680px; margin: 0 auto; }
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 3px;
       padding: 32px 36px;
     }
-
     @media (max-width: 560px) {
-      body {
-        padding: 20px 12px 24px;
-      }
-      .card {
-        padding: 22px 18px;
-      }
+      body { padding: 20px 12px 24px; }
+      .card { padding: 22px 18px; }
     }
-
-    /* Status Pill */
     .status-tag {
       display: inline-block;
       font-family: var(--mono);
@@ -79,7 +61,6 @@
       border-radius: 2px;
       margin-bottom: 14px;
     }
-
     h1 {
       font-size: 22px;
       font-weight: 700;
@@ -87,19 +68,16 @@
       letter-spacing: -0.01em;
       margin-bottom: 8px;
     }
-
     .lead {
       font-size: 13.5px;
       color: var(--muted);
       margin-bottom: 22px;
     }
-
     .divider {
       border: none;
       border-top: 1px solid var(--border-light);
       margin-bottom: 20px;
     }
-
     .section-kicker {
       font-family: var(--mono);
       font-size: 11px;
@@ -109,78 +87,39 @@
       color: var(--label);
       margin-bottom: 10px;
     }
-
-    /* Diagnostic Table matching institutional NAC style */
     .diag-table {
       width: 100%;
       border-collapse: collapse;
       margin-bottom: 26px;
       font-size: 13px;
     }
-
     .diag-table td {
       padding: 9px 4px;
       border-bottom: 1px solid var(--border-light);
       vertical-align: top;
     }
-
-    .diag-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .diag-table td.key {
-      width: 210px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
+    .diag-table tr:last-child td { border-bottom: none; }
+    .diag-table td.key { width: 210px; color: var(--muted); font-weight: 500; }
     .diag-table td.val {
       font-family: var(--mono);
       font-size: 12.5px;
       color: var(--text);
       word-break: break-all;
     }
-
-    .diag-table td.val.url-highlight {
-      color: var(--red);
-      font-weight: 600;
-    }
-
+    .diag-table td.val.url-highlight { color: var(--red); font-weight: 600; }
     @media (max-width: 560px) {
-      .diag-table td.key {
-        width: 145px;
-        font-size: 12px;
-      }
-      .diag-table td.val {
-        font-size: 11.5px;
-      }
+      .diag-table td.key { width: 145px; font-size: 12px; }
+      .diag-table td.val { font-size: 11.5px; }
     }
-
-    /* Exception Ticket Box */
     .ticket-box {
       background: var(--subtle-bg);
       border: 1px solid var(--border-light);
       border-radius: 3px;
       padding: 20px 22px;
     }
-
-    .ticket-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 4px;
-    }
-
-    .ticket-desc {
-      font-size: 12.5px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .field {
-      margin-bottom: 12px;
-    }
-
+    .ticket-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .ticket-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
     .field label {
       display: block;
       font-size: 12px;
@@ -188,9 +127,7 @@
       color: var(--text);
       margin-bottom: 4px;
     }
-
-    input[type="text"],
-    textarea {
+    input[type="text"], textarea {
       width: 100%;
       padding: 8px 10px;
       border: 1px solid var(--border);
@@ -200,18 +137,8 @@
       background: #ffffff;
       color: var(--text);
     }
-
-    input.mono-input {
-      font-family: var(--mono);
-      font-size: 12.5px;
-    }
-
-    input:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--navy);
-    }
-
+    input.mono-input { font-family: var(--mono); font-size: 12.5px; }
+    input:focus, textarea:focus { outline: none; border-color: var(--navy); }
     .btn-submit {
       background: var(--navy);
       color: #ffffff;
@@ -223,17 +150,8 @@
       cursor: pointer;
       margin-top: 4px;
     }
-
-    .btn-submit:hover {
-      background: var(--navy-dark);
-    }
-
-    .btn-submit:disabled {
-      opacity: 0.65;
-      cursor: not-allowed;
-    }
-
-    /* Phishing Security Lock Notice */
+    .btn-submit:hover { background: var(--navy-dark); }
+    .btn-submit:disabled { opacity: 0.65; cursor: not-allowed; }
     .security-lock {
       background: var(--red-bg);
       border: 1px solid var(--red-border);
@@ -243,15 +161,12 @@
       font-size: 12.5px;
       color: var(--red);
     }
-
-    /* Receipt Card matching screenshot */
     .receipt-card {
       background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 2px;
       padding: 16px 18px;
     }
-
     .receipt-top {
       display: flex;
       justify-content: space-between;
@@ -262,7 +177,6 @@
       border-bottom: 1px solid var(--border-light);
       margin-bottom: 12px;
     }
-
     .receipt-heading {
       font-family: var(--mono);
       font-size: 11.5px;
@@ -271,7 +185,6 @@
       color: var(--text);
       text-transform: uppercase;
     }
-
     .receipt-badge {
       font-family: var(--mono);
       font-size: 10.5px;
@@ -284,26 +197,14 @@
       padding: 3px 8px;
       border-radius: 2px;
     }
-
     .receipt-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px 16px;
       margin-bottom: 14px;
     }
-
-    @media (max-width: 480px) {
-      .receipt-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .r-label {
-      font-size: 11px;
-      color: var(--label);
-      margin-bottom: 2px;
-    }
-
+    @media (max-width: 480px) { .receipt-grid { grid-template-columns: 1fr; } }
+    .r-label { font-size: 11px; color: var(--label); margin-bottom: 2px; }
     .r-val {
       font-family: var(--mono);
       font-size: 12.5px;
@@ -311,12 +212,7 @@
       color: var(--text);
       word-break: break-all;
     }
-
-    .r-val.sans {
-      font-family: var(--sans);
-      font-weight: 500;
-    }
-
+    .r-val.sans { font-family: var(--sans); font-weight: 500; }
     .reset-link {
       background: none;
       border: none;
@@ -328,8 +224,6 @@
       text-decoration: underline;
       cursor: pointer;
     }
-
-    /* Discreet Institutional Footer */
     .footer {
       max-width: 680px;
       margin: 14px auto 0;
@@ -340,46 +234,38 @@
       color: var(--label);
       padding: 0 2px;
     }
-
-    .preset-triggers {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: #9ca3af;
-    }
-
-    .preset-triggers span {
-      cursor: pointer;
-      padding: 2px 3px;
-    }
-
-    .preset-triggers span:hover,
-    .preset-triggers span.active {
-      color: var(--text);
-      font-weight: 700;
-    }
-
-    .hidden {
-      display: none !important;
-    }
+    .preset-triggers { font-family: var(--mono); font-size: 11px; color: #9ca3af; }
+    .preset-triggers span { cursor: pointer; padding: 2px 3px; }
+    .preset-triggers span:hover, .preset-triggers span.active { color: var(--text); font-weight: 700; }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
   <div class="wrapper">
     <main class="card">
+      <!-- Real-time Unblocked Banner -->
+      <div id="unblockedBanner" class="receipt-card hidden" style="margin-bottom: 18px; border-color: var(--green); background: var(--green-bg);">
+        <div class="receipt-top" style="border-bottom-color: var(--green-border);">
+          <span class="receipt-heading" style="color: var(--green);">ACCESS RESTORED — POLICY UPDATED</span>
+          <span class="receipt-badge">ALLOWED</span>
+        </div>
+        <p style="font-size: 13px; color: var(--text); margin-bottom: 10px;">
+          Administrator has approved access for <strong id="unblockedDomainText" class="mono"></strong>. Redirecting you automatically...
+        </p>
+        <a id="manualRedirectBtn" href="#" class="btn-submit" style="display: inline-block; text-decoration: none; background: var(--green); border-color: var(--green);">Continue to Destination Now →</a>
+      </div>
+
       <div class="status-tag">HTTP 403 — ACCESS RESTRICTED</div>
       <h1>Network Policy Restriction</h1>
       <p class="lead">
         Outbound traffic to the requested destination is restricted under Student Dormitory Bandwidth &amp; Security Policy.
       </p>
-
       <hr class="divider" />
-
       <div class="section-kicker">CONNECTION &amp; POLICY DIAGNOSTICS</div>
       <table class="diag-table">
         <tr>
           <td class="key">Requested URL</td>
-          <td class="val url-highlight" id="diagUrl">http://www.tiktok.com/</td>
+          <td class="val url-highlight" id="diagUrl">https://www.tiktok.com/</td>
         </tr>
         <tr>
           <td class="key">Policy Category &amp; Rule ID</td>
@@ -395,27 +281,24 @@
         </tr>
         <tr>
           <td class="key">Event Timestamp</td>
-          <td class="val" id="diagTimestamp">2026-11-23 03:05:00 WIB</td>
+          <td class="val" id="diagTimestamp">Loading...</td>
         </tr>
         <tr>
           <td class="key">Incident Reference</td>
-          <td class="val" id="diagRef">NAC-20261123-8841</td>
+          <td class="val" id="diagRef">NAC-20261129-8841</td>
         </tr>
       </table>
 
-      <!-- Exception Ticket Box -->
       <section class="ticket-box">
         <div class="ticket-title">Submit Academic Exception Ticket</div>
         <p class="ticket-desc" id="ticketDesc">
           If this domain is required for active coursework or research, submit a temporary whitelist request for Network Operations review.
         </p>
 
-        <!-- Phishing Lockout Message -->
         <div id="phishingLock" class="security-lock hidden">
           <strong>Appeal Unavailable (Rule #001):</strong> Domains flagged under Phishing &amp; Malware Intelligence are permanently restricted and cannot be whitelisted via student exception tickets.
         </div>
 
-        <!-- Ticket Submission Form -->
         <form id="ticketForm" onsubmit="submitExceptionTicket(event)">
           <div class="field">
             <label for="nimInput">Student ID (NIM)</label>
@@ -432,7 +315,6 @@
           <button type="submit" id="submitBtn" class="btn-submit">Submit Exception Ticket</button>
         </form>
 
-        <!-- Logged Receipt Card -->
         <div id="receiptCard" class="receipt-card hidden">
           <div class="receipt-top">
             <span class="receipt-heading">EXCEPTION TICKET LOGGED</span>
@@ -449,7 +331,7 @@
             </div>
             <div style="grid-column: 1 / -1;">
               <div class="r-label">Target Domain</div>
-              <div class="r-val" id="recDomain">http://www.tiktok.com/</div>
+              <div class="r-val" id="recDomain">https://www.tiktok.com/</div>
             </div>
             <div style="grid-column: 1 / -1;">
               <div class="r-label">Course / Academic Purpose</div>
@@ -473,26 +355,13 @@
   </div>
 
   <script>
-    const CFG = window.STUDYSHIELD_CONFIG || {};
-    const sbUrl = localStorage.getItem("studyshield_sb_url") || CFG.SUPABASE_URL || "";
-    const sbKey = localStorage.getItem("studyshield_sb_key") || CFG.SUPABASE_ANON_KEY || "";
-    let supabaseClient = null;
-
-    if (sbUrl && sbKey && window.supabase) {
-      try {
-        supabaseClient = window.supabase.createClient(sbUrl, sbKey);
-      } catch (e) {
-        supabaseClient = null;
-      }
-    }
-
     const PRESETS = {
       1: {
         domain: "tiktok.com",
-        urlDisplay: "http://www.tiktok.com/",
+        urlDisplay: "https://www.tiktok.com/",
         category: "Recreational Video Streaming (Rule #104)",
         window: "Evening Study Hours (19:00 – 23:00 WIB)",
-        ref: "NAC-20261123-8841",
+        ref: "NAC-20261129-8841",
         phishing: false
       },
       2: {
@@ -500,7 +369,7 @@
         urlDisplay: "https://www.netflix.com/",
         category: "High-Bandwidth Media Streaming (Rule #104)",
         window: "Evening Study Hours (19:00 – 23:00 WIB)",
-        ref: "NAC-20261123-8849",
+        ref: "NAC-20261129-8849",
         phishing: false
       },
       3: {
@@ -508,7 +377,7 @@
         urlDisplay: "https://www.amtso.org/feature-settings-check-phishing-page/",
         category: "Phishing & Malware Threat Feed (Rule #001)",
         window: "24/7 Permanent Security Enforcement",
-        ref: "NAC-20261123-0019",
+        ref: "NAC-20261129-0019",
         phishing: true
       },
       4: {
@@ -516,12 +385,30 @@
         urlDisplay: "https://www.youtube.com/",
         category: "Recreational Video Streaming (Rule #104)",
         window: "Evening Study Hours (19:00 – 23:00 WIB)",
-        ref: "NAC-20261123-8902",
+        ref: "NAC-20261129-8902",
         phishing: false
       }
     };
 
     let currentPhishing = false;
+    let currentTargetUrl = "";
+    let currentCleanDomain = "";
+    let activeTicketCode = null;
+    let liveRules = [];
+    let supabaseClient = null;
+
+    function initSupabase() {
+      try {
+        const CFG = window.STUDYSHIELD_CONFIG || {};
+        const sbUrl = localStorage.getItem("studyshield_sb_url") || CFG.SUPABASE_URL || "";
+        const sbKey = localStorage.getItem("studyshield_sb_key") || CFG.SUPABASE_ANON_KEY || "";
+        if (sbUrl && sbKey && window.supabase && typeof window.supabase.createClient === "function") {
+          supabaseClient = window.supabase.createClient(sbUrl, sbKey);
+        }
+      } catch (err) {
+        console.warn("Supabase init skipped:", err);
+      }
+    }
 
     function formatWibTimestamp() {
       const now = new Date();
@@ -529,31 +416,110 @@
       return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
     }
 
-    function cleanDomain(raw) {
-      return raw.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].trim();
+    function generateIncidentRef() {
+      const now = new Date();
+      const pad = (n) => String(n).padStart(2, "0");
+      const datePart = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+      const randPart = Math.floor(1000 + Math.random() * 9000);
+      return `NAC-${datePart}-${randPart}`;
     }
 
-    function inferPolicy(domain) {
+    function cleanDomain(raw) {
+      if (!raw) return "";
+      return raw.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].split("?")[0].trim();
+    }
+
+    function normalizeFullUrl(raw) {
+      if (!raw) return "";
+      const trimmed = raw.trim();
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return `https://${trimmed}`;
+    }
+
+    function detectRedirectedUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const candidate =
+        params.get("url") ||
+        params.get("dst") ||
+        params.get("target") ||
+        params.get("redirect") ||
+        params.get("domain") ||
+        params.get("u") ||
+        "";
+
+      if (candidate) {
+        return normalizeFullUrl(decodeURIComponent(candidate));
+      }
+
+      if (document.referrer) {
+        try {
+          const refUrl = new URL(document.referrer);
+          if (refUrl.hostname && refUrl.hostname !== window.location.hostname) {
+            return document.referrer;
+          }
+        } catch (e) {}
+      }
+
+      return "";
+    }
+
+    function evaluatePolicy(domain) {
       const d = cleanDomain(domain);
+
+      if (liveRules.length > 0) {
+        for (const rule of liveRules) {
+          const matched = (rule.domains || []).some(
+            (rd) => d === cleanDomain(rd) || d.endsWith("." + cleanDomain(rd))
+          );
+          if (matched) {
+            const isPhishing = rule.rule_key === "phishing";
+            return {
+              category: rule.label,
+              window: isPhishing ? "24/7 Permanent Security Enforcement" : "Evening Study Hours (19:00 – 23:00 WIB)",
+              phishing: isPhishing,
+              isBlocked: rule.is_blocked
+            };
+          }
+        }
+      }
+
       if (d.includes("amtso") || d.includes("phish") || d.includes("malware")) {
         return {
           category: "Phishing & Malware Threat Feed (Rule #001)",
           window: "24/7 Permanent Security Enforcement",
-          phishing: true
+          phishing: true,
+          isBlocked: true
         };
       }
       if (d.includes("steam") || d.includes("roblox") || d.includes("discord")) {
         return {
           category: "Gaming & Digital Distribution (Rule #108)",
           window: "Evening Study Hours (19:00 – 23:00 WIB)",
-          phishing: false
+          phishing: false,
+          isBlocked: true
         };
       }
       return {
         category: "Recreational Video Streaming (Rule #104)",
         window: "Evening Study Hours (19:00 – 23:00 WIB)",
-        phishing: false
+        phishing: false,
+        isBlocked: true
       };
+    }
+
+    function triggerUnblockedState(domain, targetUrl) {
+      const banner = document.getElementById("unblockedBanner");
+      const domainText = document.getElementById("unblockedDomainText");
+      const redirectBtn = document.getElementById("manualRedirectBtn");
+      const finalUrl = targetUrl || `https://${domain}/`;
+
+      domainText.textContent = domain;
+      redirectBtn.href = finalUrl;
+      banner.classList.remove("hidden");
+
+      setTimeout(() => {
+        window.location.href = finalUrl;
+      }, 2500);
     }
 
     function updateLockState(isPhishing) {
@@ -574,31 +540,60 @@
       }
     }
 
+    async function applyTargetUrl(fullUrl, customRef = null) {
+      currentTargetUrl = normalizeFullUrl(fullUrl);
+      currentCleanDomain = cleanDomain(currentTargetUrl);
+
+      document.getElementById("diagUrl").textContent = currentTargetUrl;
+      document.getElementById("diagTimestamp").textContent = formatWibTimestamp();
+      document.getElementById("diagRef").textContent = customRef || generateIncidentRef();
+      document.getElementById("domainInput").value = currentCleanDomain;
+      document.getElementById("unblockedBanner").classList.add("hidden");
+
+      const info = evaluatePolicy(currentCleanDomain);
+      document.getElementById("diagCategory").textContent = info.category;
+      document.getElementById("diagWindow").textContent = info.window;
+      updateLockState(info.phishing);
+
+      if (!info.isBlocked && !info.phishing) {
+        triggerUnblockedState(currentCleanDomain, currentTargetUrl);
+        return;
+      }
+
+      if (supabaseClient && currentCleanDomain) {
+        try {
+          const { data } = await supabaseClient
+            .from("unblock_requests")
+            .select("status")
+            .eq("domain", currentCleanDomain)
+            .eq("status", "approved")
+            .limit(1);
+
+          if (data && data.length > 0) {
+            triggerUnblockedState(currentCleanDomain, currentTargetUrl);
+          }
+        } catch (e) {}
+      }
+    }
+
     function applyPreset(num) {
       const p = PRESETS[num];
       if (!p) return;
-
       [1, 2, 3, 4].forEach((i) => {
         document.getElementById("p" + i).classList.toggle("active", i === num);
       });
-
-      document.getElementById("diagUrl").textContent = p.urlDisplay;
-      document.getElementById("diagCategory").textContent = p.category;
-      document.getElementById("diagWindow").textContent = p.window;
-      document.getElementById("diagTimestamp").textContent = formatWibTimestamp();
-      document.getElementById("diagRef").textContent = p.ref;
-      document.getElementById("domainInput").value = p.domain;
-
       resetTicketForm();
-      updateLockState(p.phishing);
+      applyTargetUrl(p.urlDisplay, p.ref);
     }
 
     function handleDomainTyping(val) {
       const d = cleanDomain(val);
-      const display = d ? `http://www.${d}/` : "http://www.example.com/";
+      currentCleanDomain = d;
+      const display = d ? `https://${d}/` : "https://example.com/";
+      currentTargetUrl = display;
       document.getElementById("diagUrl").textContent = display;
 
-      const info = inferPolicy(d);
+      const info = evaluatePolicy(d);
       document.getElementById("diagCategory").textContent = info.category;
       document.getElementById("diagWindow").textContent = info.window;
       updateLockState(info.phishing);
@@ -630,7 +625,6 @@
             status: "pending"
           }
         ]);
-
         if (error) {
           alert("Database connection error: " + error.message);
           btn.disabled = false;
@@ -638,7 +632,6 @@
           return;
         }
       } else {
-        // Local fallback queue if Supabase keys haven't been added yet
         const existing = JSON.parse(localStorage.getItem("studyshield_local_tickets") || "[]");
         existing.unshift({
           id: "local-" + Date.now(),
@@ -653,19 +646,19 @@
         localStorage.setItem("studyshield_local_tickets", JSON.stringify(existing));
       }
 
+      activeTicketCode = ticketCode;
       btn.disabled = false;
       btn.textContent = "Submit Exception Ticket";
-
       document.getElementById("recTicketId").textContent = ticketCode;
       document.getElementById("recNim").textContent = nim;
-      document.getElementById("recDomain").textContent = `http://www.${domain}/`;
+      document.getElementById("recDomain").textContent = currentTargetUrl || `https://${domain}/`;
       document.getElementById("recReason").textContent = reason;
-
       document.getElementById("ticketForm").classList.add("hidden");
       document.getElementById("receiptCard").classList.remove("hidden");
     }
 
     function resetTicketForm() {
+      activeTicketCode = null;
       document.getElementById("reasonInput").value = "";
       document.getElementById("receiptCard").classList.add("hidden");
       if (!currentPhishing) {
@@ -673,7 +666,67 @@
       }
     }
 
-    // Keyboard shortcuts 1-4 (ignored while typing inside form inputs)
+    async function syncPolicyFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const { data: rules } = await supabaseClient.from("policy_rules").select("*");
+        if (rules) {
+          liveRules = rules;
+          if (currentCleanDomain) {
+            const info = evaluatePolicy(currentCleanDomain);
+            document.getElementById("diagCategory").textContent = info.category;
+            document.getElementById("diagWindow").textContent = info.window;
+            updateLockState(info.phishing);
+
+            if (!info.isBlocked && !info.phishing) {
+              triggerUnblockedState(currentCleanDomain, currentTargetUrl);
+            }
+          }
+        }
+      } catch (e) {}
+    }
+
+    function initRealtimeListeners() {
+      if (!supabaseClient) return;
+      try {
+        supabaseClient
+          .channel("studyshield-live-blockpage")
+          .on(
+            "postgres_changes",
+            { event: "*", schema: "public", table: "policy_rules" },
+            () => { syncPolicyFromSupabase(); }
+          )
+          .on(
+            "postgres_changes",
+            { event: "UPDATE", schema: "public", table: "unblock_requests" },
+            (payload) => {
+              const updated = payload.new;
+              if (!updated) return;
+
+              if (activeTicketCode && updated.ticket_code === activeTicketCode) {
+                const badge = document.querySelector("#receiptCard .receipt-badge");
+                if (badge) {
+                  badge.textContent = updated.status.toUpperCase();
+                  if (updated.status === "rejected") {
+                    badge.style.color = "var(--red)";
+                    badge.style.background = "var(--red-bg)";
+                    badge.style.borderColor = "var(--red-border)";
+                  }
+                }
+              }
+
+              if (
+                updated.status === "approved" &&
+                cleanDomain(updated.domain) === currentCleanDomain
+              ) {
+                triggerUnblockedState(currentCleanDomain, currentTargetUrl);
+              }
+            }
+          )
+          .subscribe();
+      } catch (e) {}
+    }
+
     document.addEventListener("keydown", (e) => {
       if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
       if (["1", "2", "3", "4"].includes(e.key)) {
@@ -681,17 +734,21 @@
       }
     });
 
-    // Support URL query parameter e.g. ?domain=youtube.com or ?url=https://tiktok.com
-    const params = new URLSearchParams(window.location.search);
-    const queryDomain = params.get("domain") || params.get("url");
-    if (queryDomain) {
-      const cleaned = cleanDomain(queryDomain);
-      document.getElementById("domainInput").value = cleaned;
-      document.getElementById("diagTimestamp").textContent = formatWibTimestamp();
-      handleDomainTyping(cleaned);
-    } else {
-      applyPreset(1);
-    }
+    (async function init() {
+      initSupabase();
+
+      const redirectedUrl = detectRedirectedUrl();
+      if (redirectedUrl) {
+        [1, 2, 3, 4].forEach((i) => document.getElementById("p" + i).classList.remove("active"));
+        await applyTargetUrl(redirectedUrl);
+      } else {
+        applyPreset(1);
+      }
+
+      await syncPolicyFromSupabase();
+      initRealtimeListeners();
+    })();
   </script>
 </body>
 </html>
+
