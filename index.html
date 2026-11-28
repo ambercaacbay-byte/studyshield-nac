@@ -472,226 +472,407 @@
     </footer>
   </div>
 
-  <script>
-    const CFG = window.STUDYSHIELD_CONFIG || {};
-    const sbUrl = localStorage.getItem("studyshield_sb_url") || CFG.SUPABASE_URL || "";
-    const sbKey = localStorage.getItem("studyshield_sb_key") || CFG.SUPABASE_ANON_KEY || "";
-    let supabaseClient = null;
+  const CFG = window.STUDYSHIELD_CONFIG || {};
+const sbUrl = localStorage.getItem("studyshield_sb_url") || CFG.SUPABASE_URL || "";
+const sbKey = localStorage.getItem("studyshield_sb_key") || CFG.SUPABASE_ANON_KEY || "";
+let supabaseClient = null;
 
-    if (sbUrl && sbKey && window.supabase) {
-      try {
-        supabaseClient = window.supabase.createClient(sbUrl, sbKey);
-      } catch (e) {
-        supabaseClient = null;
+if (sbUrl && sbKey && window.supabase) {
+  try {
+    supabaseClient = window.supabase.createClient(sbUrl, sbKey);
+  } catch (e) {
+    supabaseClient = null;
+  }
+}
+
+const PRESETS = {
+  1: {
+    domain: "tiktok.com",
+    urlDisplay: "https://www.tiktok.com/",
+    category: "Recreational Video Streaming (Rule #104)",
+    window: "Evening Study Hours (19:00 – 23:00 WIB)",
+    ref: "NAC-20261128-8841",
+    phishing: false
+  },
+  2: {
+    domain: "netflix.com",
+    urlDisplay: "https://www.netflix.com/",
+    category: "High-Bandwidth Media Streaming (Rule #104)",
+    window: "Evening Study Hours (19:00 – 23:00 WIB)",
+    ref: "NAC-20261128-8849",
+    phishing: false
+  },
+  3: {
+    domain: "amtso.org",
+    urlDisplay: "https://www.amtso.org/feature-settings-check-phishing-page/",
+    category: "Phishing & Malware Threat Feed (Rule #001)",
+    window: "24/7 Permanent Security Enforcement",
+    ref: "NAC-20261128-0019",
+    phishing: true
+  },
+  4: {
+    domain: "youtube.com",
+    urlDisplay: "https://www.youtube.com/",
+    category: "Recreational Video Streaming (Rule #104)",
+    window: "Evening Study Hours (19:00 – 23:00 WIB)",
+    ref: "NAC-20261128-8902",
+    phishing: false
+  }
+};
+
+let currentPhishing = false;
+let currentTargetUrl = "";
+let currentCleanDomain = "";
+let activeTicketCode = null;
+let liveRules = [];
+
+function formatWibTimestamp() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
+}
+
+function generateIncidentRef() {
+  const now = new Date();
+  const pad = (n) => String(n).padStart(2, "0");
+  const datePart = `${now.getFullYear()}${pad(now.getMonth() + 1)}${pad(now.getDate())}`;
+  const randPart = Math.floor(1000 + Math.random() * 9000);
+  return `NAC-${datePart}-${randPart}`;
+}
+
+function cleanDomain(raw) {
+  if (!raw) return "";
+  return raw.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].split("?")[0].trim();
+}
+
+function normalizeFullUrl(raw) {
+  if (!raw) return "";
+  const trimmed = raw.trim();
+  if (/^https?:\/\//i.test(trimmed)) return trimmed;
+  return `https://${trimmed}`;
+}
+
+// Deteksi URL asal dari berbagai parameter redirect router/DNS/proxy atau HTTP Referer
+function detectRedirectedUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const candidate =
+    params.get("url") ||
+    params.get("dst") ||
+    params.get("target") ||
+    params.get("redirect") ||
+    params.get("domain") ||
+    params.get("u") ||
+    "";
+
+  if (candidate) {
+    return normalizeFullUrl(decodeURIComponent(candidate));
+  }
+
+  // Fallback ke document.referrer jika user di-redirect oleh browser/proxy tanpa query string
+  if (document.referrer) {
+    try {
+      const refUrl = new URL(document.referrer);
+      if (refUrl.hostname !== window.location.hostname) {
+        return document.referrer;
+      }
+    } catch (e) {}
+  }
+
+  return "";
+}
+
+// Cek policy dari database Supabase (real-time) dengan fallback lokal
+function evaluatePolicy(domain) {
+  const d = cleanDomain(domain);
+
+  // 1. Cek dari liveRules yang ditarik dari Supabase table `policy_rules`
+  if (liveRules.length > 0) {
+    for (const rule of liveRules) {
+      const matched = (rule.domains || []).some(
+        (rd) => d === cleanDomain(rd) || d.endsWith("." + cleanDomain(rd))
+      );
+      if (matched) {
+        const isPhishing = rule.rule_key === "phishing";
+        return {
+          category: rule.label,
+          window: isPhishing ? "24/7 Permanent Security Enforcement" : "Evening Study Hours (19:00 – 23:00 WIB)",
+          phishing: isPhishing,
+          isBlocked: rule.is_blocked
+        };
       }
     }
+  }
 
-    const PRESETS = {
-      1: {
-        domain: "tiktok.com",
-        urlDisplay: "http://www.tiktok.com/",
-        category: "Recreational Video Streaming (Rule #104)",
-        window: "Evening Study Hours (19:00 – 23:00 WIB)",
-        ref: "NAC-20261123-8841",
-        phishing: false
-      },
-      2: {
-        domain: "netflix.com",
-        urlDisplay: "https://www.netflix.com/",
-        category: "High-Bandwidth Media Streaming (Rule #104)",
-        window: "Evening Study Hours (19:00 – 23:00 WIB)",
-        ref: "NAC-20261123-8849",
-        phishing: false
-      },
-      3: {
-        domain: "amtso.org",
-        urlDisplay: "https://www.amtso.org/feature-settings-check-phishing-page/",
-        category: "Phishing & Malware Threat Feed (Rule #001)",
-        window: "24/7 Permanent Security Enforcement",
-        ref: "NAC-20261123-0019",
-        phishing: true
-      },
-      4: {
-        domain: "youtube.com",
-        urlDisplay: "https://www.youtube.com/",
-        category: "Recreational Video Streaming (Rule #104)",
-        window: "Evening Study Hours (19:00 – 23:00 WIB)",
-        ref: "NAC-20261123-8902",
-        phishing: false
-      }
+  // 2. Fallback heuristic jika domain belum terdaftar di tabel `policy_rules`
+  if (d.includes("amtso") || d.includes("phish") || d.includes("malware")) {
+    return {
+      category: "Phishing & Malware Threat Feed (Rule #001)",
+      window: "24/7 Permanent Security Enforcement",
+      phishing: true,
+      isBlocked: true
     };
+  }
+  if (d.includes("steam") || d.includes("roblox") || d.includes("discord")) {
+    return {
+      category: "Gaming & Digital Distribution (Rule #108)",
+      window: "Evening Study Hours (19:00 – 23:00 WIB)",
+      phishing: false,
+      isBlocked: true
+    };
+  }
+  return {
+    category: "Recreational Video Streaming (Rule #104)",
+    window: "Evening Study Hours (19:00 – 23:00 WIB)",
+    phishing: false,
+    isBlocked: true
+  };
+}
 
-    let currentPhishing = false;
+function triggerUnblockedState(domain, targetUrl) {
+  const banner = document.getElementById("unblockedBanner");
+  const domainText = document.getElementById("unblockedDomainText");
+  const redirectBtn = document.getElementById("manualRedirectBtn");
+  const finalUrl = targetUrl || `https://${domain}/`;
 
-    function formatWibTimestamp() {
-      const now = new Date();
-      const pad = (n) => String(n).padStart(2, "0");
-      return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())} ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())} WIB`;
+  domainText.textContent = domain;
+  redirectBtn.href = finalUrl;
+  banner.classList.remove("hidden");
+
+  // Auto-redirect setelah 2.5 detik agar user sempat melihat status berubah real-time
+  setTimeout(() => {
+    window.location.href = finalUrl;
+  }, 2500);
+}
+
+function updateLockState(isPhishing) {
+  currentPhishing = isPhishing;
+  const lockEl = document.getElementById("phishingLock");
+  const formEl = document.getElementById("ticketForm");
+  const receiptEl = document.getElementById("receiptCard");
+
+  if (isPhishing) {
+    lockEl.classList.remove("hidden");
+    formEl.classList.add("hidden");
+    receiptEl.classList.add("hidden");
+  } else {
+    lockEl.classList.add("hidden");
+    if (receiptEl.classList.contains("hidden")) {
+      formEl.classList.remove("hidden");
     }
+  }
+}
 
-    function cleanDomain(raw) {
-      return raw.toLowerCase().replace(/^https?:\/\//, "").replace(/^www\./, "").split("/")[0].trim();
+async function applyTargetUrl(fullUrl, customRef = null) {
+  currentTargetUrl = normalizeFullUrl(fullUrl);
+  currentCleanDomain = cleanDomain(currentTargetUrl);
+
+  document.getElementById("diagUrl").textContent = currentTargetUrl;
+  document.getElementById("diagTimestamp").textContent = formatWibTimestamp();
+  document.getElementById("diagRef").textContent = customRef || generateIncidentRef();
+  document.getElementById("domainInput").value = currentCleanDomain;
+  document.getElementById("unblockedBanner").classList.add("hidden");
+
+  const info = evaluatePolicy(currentCleanDomain);
+  document.getElementById("diagCategory").textContent = info.category;
+  document.getElementById("diagWindow").textContent = info.window;
+  updateLockState(info.phishing);
+
+  if (!info.isBlocked && !info.phishing) {
+    triggerUnblockedState(currentCleanDomain, currentTargetUrl);
+    return;
+  }
+
+  // Cek ke Supabase apakah domain ini sudah punya tiket berstatus 'approved'
+  if (supabaseClient && currentCleanDomain) {
+    const { data } = await supabaseClient
+      .from("unblock_requests")
+      .select("status")
+      .eq("domain", currentCleanDomain)
+      .eq("status", "approved")
+      .limit(1);
+
+    if (data && data.length > 0) {
+      triggerUnblockedState(currentCleanDomain, currentTargetUrl);
     }
+  }
+}
 
-    function inferPolicy(domain) {
-      const d = cleanDomain(domain);
-      if (d.includes("amtso") || d.includes("phish") || d.includes("malware")) {
-        return {
-          category: "Phishing & Malware Threat Feed (Rule #001)",
-          window: "24/7 Permanent Security Enforcement",
-          phishing: true
-        };
+function applyPreset(num) {
+  const p = PRESETS[num];
+  if (!p) return;
+  [1, 2, 3, 4].forEach((i) => {
+    document.getElementById("p" + i).classList.toggle("active", i === num);
+  });
+  resetTicketForm();
+  applyTargetUrl(p.urlDisplay, p.ref);
+}
+
+function handleDomainTyping(val) {
+  const d = cleanDomain(val);
+  currentCleanDomain = d;
+  const display = d ? `https://${d}/` : "https://example.com/";
+  currentTargetUrl = display;
+  document.getElementById("diagUrl").textContent = display;
+
+  const info = evaluatePolicy(d);
+  document.getElementById("diagCategory").textContent = info.category;
+  document.getElementById("diagWindow").textContent = info.window;
+  updateLockState(info.phishing);
+}
+
+async function submitExceptionTicket(e) {
+  e.preventDefault();
+  if (currentPhishing) return;
+
+  const nim = document.getElementById("nimInput").value.trim();
+  const rawDomain = document.getElementById("domainInput").value.trim();
+  const domain = cleanDomain(rawDomain);
+  const reason = document.getElementById("reasonInput").value.trim();
+  const category = document.getElementById("diagCategory").textContent;
+  const ticketCode = `REQ-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.textContent = "Submitting Ticket...";
+
+  if (supabaseClient) {
+    const { error } = await supabaseClient.from("unblock_requests").insert([
+      {
+        ticket_code: ticketCode,
+        student_id: nim,
+        domain: domain,
+        category: category,
+        reason: reason,
+        status: "pending"
       }
-      if (d.includes("steam") || d.includes("roblox") || d.includes("discord")) {
-        return {
-          category: "Gaming & Digital Distribution (Rule #108)",
-          window: "Evening Study Hours (19:00 – 23:00 WIB)",
-          phishing: false
-        };
-      }
-      return {
-        category: "Recreational Video Streaming (Rule #104)",
-        window: "Evening Study Hours (19:00 – 23:00 WIB)",
-        phishing: false
-      };
+    ]);
+    if (error) {
+      alert("Database connection error: " + error.message);
+      btn.disabled = false;
+      btn.textContent = "Submit Exception Ticket";
+      return;
     }
+  } else {
+    const existing = JSON.parse(localStorage.getItem("studyshield_local_tickets") || "[]");
+    existing.unshift({
+      id: "local-" + Date.now(),
+      ticket_code: ticketCode,
+      student_id: nim,
+      domain: domain,
+      category: category,
+      reason: reason,
+      status: "pending",
+      created_at: new Date().toISOString()
+    });
+    localStorage.setItem("studyshield_local_tickets", JSON.stringify(existing));
+  }
 
-    function updateLockState(isPhishing) {
-      currentPhishing = isPhishing;
-      const lockEl = document.getElementById("phishingLock");
-      const formEl = document.getElementById("ticketForm");
-      const receiptEl = document.getElementById("receiptCard");
+  activeTicketCode = ticketCode;
+  btn.disabled = false;
+  btn.textContent = "Submit Exception Ticket";
+  document.getElementById("recTicketId").textContent = ticketCode;
+  document.getElementById("recNim").textContent = nim;
+  document.getElementById("recDomain").textContent = currentTargetUrl || `https://${domain}/`;
+  document.getElementById("recReason").textContent = reason;
+  document.getElementById("ticketForm").classList.add("hidden");
+  document.getElementById("receiptCard").classList.remove("hidden");
+}
 
-      if (isPhishing) {
-        lockEl.classList.remove("hidden");
-        formEl.classList.add("hidden");
-        receiptEl.classList.add("hidden");
-      } else {
-        lockEl.classList.add("hidden");
-        if (receiptEl.classList.contains("hidden")) {
-          formEl.classList.remove("hidden");
-        }
-      }
-    }
+function resetTicketForm() {
+  activeTicketCode = null;
+  document.getElementById("reasonInput").value = "";
+  document.getElementById("receiptCard").classList.add("hidden");
+  if (!currentPhishing) {
+    document.getElementById("ticketForm").classList.remove("hidden");
+  }
+}
 
-    function applyPreset(num) {
-      const p = PRESETS[num];
-      if (!p) return;
+// ==========================================
+// REAL-TIME SYNC DENGAN SUPABASE
+// ==========================================
+async function syncPolicyFromSupabase() {
+  if (!supabaseClient) return;
 
-      [1, 2, 3, 4].forEach((i) => {
-        document.getElementById("p" + i).classList.toggle("active", i === num);
-      });
-
-      document.getElementById("diagUrl").textContent = p.urlDisplay;
-      document.getElementById("diagCategory").textContent = p.category;
-      document.getElementById("diagWindow").textContent = p.window;
-      document.getElementById("diagTimestamp").textContent = formatWibTimestamp();
-      document.getElementById("diagRef").textContent = p.ref;
-      document.getElementById("domainInput").value = p.domain;
-
-      resetTicketForm();
-      updateLockState(p.phishing);
-    }
-
-    function handleDomainTyping(val) {
-      const d = cleanDomain(val);
-      const display = d ? `http://www.${d}/` : "http://www.example.com/";
-      document.getElementById("diagUrl").textContent = display;
-
-      const info = inferPolicy(d);
+  const { data: rules } = await supabaseClient.from("policy_rules").select("*");
+  if (rules) {
+    liveRules = rules;
+    if (currentCleanDomain) {
+      const info = evaluatePolicy(currentCleanDomain);
       document.getElementById("diagCategory").textContent = info.category;
       document.getElementById("diagWindow").textContent = info.window;
       updateLockState(info.phishing);
+
+      if (!info.isBlocked && !info.phishing) {
+        triggerUnblockedState(currentCleanDomain, currentTargetUrl);
+      }
     }
+  }
+}
 
-    async function submitExceptionTicket(e) {
-      e.preventDefault();
-      if (currentPhishing) return;
+function initRealtimeListeners() {
+  if (!supabaseClient) return;
 
-      const nim = document.getElementById("nimInput").value.trim();
-      const rawDomain = document.getElementById("domainInput").value.trim();
-      const domain = cleanDomain(rawDomain);
-      const reason = document.getElementById("reasonInput").value.trim();
-      const category = document.getElementById("diagCategory").textContent;
-      const ticketCode = `REQ-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+  // Dengarkan perubahan live dari admin.html pada tabel `policy_rules` & `unblock_requests`
+  supabaseClient
+    .channel("studyshield-live-blockpage")
+    .on(
+      "postgres_changes",
+      { event: "*", schema: "public", table: "policy_rules" },
+      () => {
+        syncPolicyFromSupabase();
+      }
+    )
+    .on(
+      "postgres_changes",
+      { event: "UPDATE", schema: "public", table: "unblock_requests" },
+      (payload) => {
+        const updated = payload.new;
+        if (!updated) return;
 
-      const btn = document.getElementById("submitBtn");
-      btn.disabled = true;
-      btn.textContent = "Submitting Ticket...";
-
-      if (supabaseClient) {
-        const { error } = await supabaseClient.from("unblock_requests").insert([
-          {
-            ticket_code: ticketCode,
-            student_id: nim,
-            domain: domain,
-            category: category,
-            reason: reason,
-            status: "pending"
+        // Update badge status jika tiket user sedang tampil
+        if (activeTicketCode && updated.ticket_code === activeTicketCode) {
+          const badge = document.querySelector("#receiptCard .receipt-badge");
+          if (badge) {
+            badge.textContent = updated.status.toUpperCase();
+            if (updated.status === "rejected") {
+              badge.style.color = "var(--red)";
+              badge.style.background = "var(--red-bg)";
+              badge.style.borderColor = "var(--red-border)";
+            }
           }
-        ]);
-
-        if (error) {
-          alert("Database connection error: " + error.message);
-          btn.disabled = false;
-          btn.textContent = "Submit Exception Ticket";
-          return;
         }
-      } else {
-        // Local fallback queue if Supabase keys haven't been added yet
-        const existing = JSON.parse(localStorage.getItem("studyshield_local_tickets") || "[]");
-        existing.unshift({
-          id: "local-" + Date.now(),
-          ticket_code: ticketCode,
-          student_id: nim,
-          domain: domain,
-          category: category,
-          reason: reason,
-          status: "pending",
-          created_at: new Date().toISOString()
-        });
-        localStorage.setItem("studyshield_local_tickets", JSON.stringify(existing));
+
+        // Jika tiket domain yang sedang diblokir ini di-approve Admin -> langsung buka akses!
+        if (
+          updated.status === "approved" &&
+          cleanDomain(updated.domain) === currentCleanDomain
+        ) {
+          triggerUnblockedState(currentCleanDomain, currentTargetUrl);
+        }
       }
+    )
+    .subscribe();
+}
 
-      btn.disabled = false;
-      btn.textContent = "Submit Exception Ticket";
+// Keyboard shortcuts 1-4
+document.addEventListener("keydown", (e) => {
+  if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+  if (["1", "2", "3", "4"].includes(e.key)) {
+    applyPreset(Number(e.key));
+  }
+});
 
-      document.getElementById("recTicketId").textContent = ticketCode;
-      document.getElementById("recNim").textContent = nim;
-      document.getElementById("recDomain").textContent = `http://www.${domain}/`;
-      document.getElementById("recReason").textContent = reason;
+// Inisialisasi saat halaman pertama kali dibuka
+(async function init() {
+  await syncPolicyFromSupabase();
+  initRealtimeListeners();
 
-      document.getElementById("ticketForm").classList.add("hidden");
-      document.getElementById("receiptCard").classList.remove("hidden");
-    }
-
-    function resetTicketForm() {
-      document.getElementById("reasonInput").value = "";
-      document.getElementById("receiptCard").classList.add("hidden");
-      if (!currentPhishing) {
-        document.getElementById("ticketForm").classList.remove("hidden");
-      }
-    }
-
-    // Keyboard shortcuts 1-4 (ignored while typing inside form inputs)
-    document.addEventListener("keydown", (e) => {
-      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
-      if (["1", "2", "3", "4"].includes(e.key)) {
-        applyPreset(Number(e.key));
-      }
-    });
-
-    // Support URL query parameter e.g. ?domain=youtube.com or ?url=https://tiktok.com
-    const params = new URLSearchParams(window.location.search);
-    const queryDomain = params.get("domain") || params.get("url");
-    if (queryDomain) {
-      const cleaned = cleanDomain(queryDomain);
-      document.getElementById("domainInput").value = cleaned;
-      document.getElementById("diagTimestamp").textContent = formatWibTimestamp();
-      handleDomainTyping(cleaned);
-    } else {
-      applyPreset(1);
-    }
-  </script>
-</body>
-</html>
+  const redirectedUrl = detectRedirectedUrl();
+  if (redirectedUrl) {
+    // Hilangkan highlight preset 1-4 karena ini URL redirect asli
+    [1, 2, 3, 4].forEach((i) => document.getElementById("p" + i).classList.remove("active"));
+    await applyTargetUrl(redirectedUrl);
+  } else {
+    applyPreset(1);
+  }
+})();
