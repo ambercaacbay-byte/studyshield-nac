@@ -41,3 +41,8 @@ alter table policy_rules enable row level security;
 drop policy if exists "Public access policy_rules" on policy_rules;
 create policy "Public access policy_rules" on policy_rules
   for all using (true) with check (true);
+
+alter table unblock_requests
+add column if not exists expires_at timestamptz,
+add column if not exists delete_at timestamptz,
+add column if not exists duration_minutes integer;
